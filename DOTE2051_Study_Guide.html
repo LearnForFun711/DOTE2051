@@ -343,7 +343,8 @@
     </div>
     <ul>
       <li><strong>Restaurant Analogy:</strong> <strong>Application</strong> = Customer + Menu (requests data); <strong>Database/System</strong> = Kitchen (prepares data); <strong>API</strong> = Server/Waiter (delivers request &amp; returns response).</li>
-      <li><strong>4 Reasons Firms Use APIs:</strong> (1) <strong>Security</strong> (expose only approved endpoints, hide DB internals), (2) <strong>Standardization</strong> (HTTP methods: <code>GET, POST, PUT, DELETE</code>), (3) <strong>Efficiency</strong> (clean JSON/XML vs. fragile web scraping, e.g., LinkedIn vs. hiQ), (4) <strong>Monetization</strong> (usage-based billing, partner ecosystems).</li>
+      <li><strong>4 Reasons Firms Use APIs:</strong> (1) <strong>Security</strong> (expose only approved endpoints, hide DB internals), (2) <strong>Standardization</strong> (HTTP methods: <code>GET, POST, PUT, DELETE</code>), (3) <strong>Efficiency</strong> (clean JSON/XML vs. fragile web scraping), (4) <strong>Monetization</strong> (rate limiting, usage-based billing).</li>
+      <li><strong>Case Study — LinkedIn vs. hiQ Labs:</strong> hiQ was a people-analytics startup that scraped public LinkedIn profiles using bots instead of an official API. LinkedIn blocked hiQ's IPs and sued. Although courts ruled scraping <em>public</em> data was not hacking under the CFAA, hiQ lost on breach-of-contract (Terms of Service) and shut down in 2020. Takeaway: web scraping breaks whenever HTML layouts change and carries legal/IP-ban risk, whereas official APIs give reliable, structured, legally authorized data.</li>
       <li><strong>3 API Types:</strong> <strong>Private</strong> (internal company use), <strong>Partner</strong> (shared with authorized business partners), <strong>Public/Open</strong> (available to external developers, e.g., Google Maps API).</li>
     </ul>
     <a class="back-top" href="#top">Back to Top</a>
@@ -411,6 +412,13 @@ JOIN departments d ON e.dept_id = d.id;</code></pre>
         <tr><td><code>list</code></td><td><code>[1, "a", [2]]</code></td><td><strong>MUTABLE (ONLY ONE!)</strong></td><td>Can hold mixed types; modified in-place by methods.</td></tr>
       </tbody>
     </table>
+    <div class="callout">
+      <strong>Mutability &amp; Aliasing Traps:</strong>
+      <ul>
+        <li><strong>Immutable (<code>int, float, str, bool</code>):</strong> Cannot be changed in-place. Reassigning (<code>s = s + "U"</code>) creates a brand-new object at a new memory address; <code>s[0] = "U"</code> raises <code>TypeError</code>.</li>
+        <li><strong>Mutable (<code>list</code>):</strong> Modified directly at the same memory address. <strong>Aliasing trap:</strong> <code>b = a</code> on a list copies the reference, so <code>b.append(3)</code> mutates <code>a</code> too.</li>
+      </ul>
+    </div>
     <a class="back-top" href="#top">Back to Top</a>
   </section>
 
@@ -422,7 +430,8 @@ JOIN departments d ON e.dept_id = d.id;</code></pre>
     </div>
     <ul>
       <li><strong>0-Based Indexing &amp; Slicing:</strong> <code>x[start : end : step]</code> — <code>start</code> is <strong>inclusive</strong>, <code>end</code> is <strong>exclusive</strong>. Negative index <code>-1</code> is the last item. 2D list access: <code>matrix[row][col]</code>.</li>
-      <li><strong>Functions vs. Methods:</strong> Functions stand alone: <code>len(x)</code>, <code>max(x)</code>, <code>min(x)</code>, <code>round(3.1415, 2)</code>, <code>sorted(x, reverse=True, key=len)</code> (returns a <strong>new</strong> sorted list). Methods belong to an object: <code>x.sort()</code> (modifies list in-place, returns <code>None</code>!).</li>
+      <li><strong>Slicing with Steps (<code>x[start : end : step]</code>):</strong> <code>x[::2]</code> (even indices), <code>x[1::2]</code> (odd indices), <code>x[::-1]</code> (full reverse). <strong>Negative step trap:</strong> moving backward requires <code>start &gt; end</code> (e.g., <code>x[5:1:-1]</code> works, whereas <code>x[1:5:-1]</code> returns <code>[]</code>). Passing <code>step = 0</code> (<code>x[::0]</code>) raises <code>ValueError</code>.</li>
+      <li><strong>Functions vs. Methods &amp; Returning <code>None</code>:</strong> <code>sorted(x)</code> returns a <strong>new</strong> sorted list and leaves <code>x</code> untouched. In contrast, in-place list methods (<code>x.sort()</code>, <code>x.append()</code>, <code>x.reverse()</code>, <code>x.insert()</code>) modify <code>x</code> directly and return <code>None</code>. Writing <code>x = x.sort()</code> overwrites your list with <code>None</code>! (Exception: <code>x.pop()</code> modifies in-place and returns the removed item.)</li>
       <li><strong>String Methods Return a Temporary Copy:</strong> Because strings are immutable, <code>s.upper()</code> or <code>s.replace("a", "b")</code> does <strong>NOT</strong> change <code>s</code> unless you reassign <code>s = s.upper()</code>.</li>
     </ul>
     <pre><code># List Mutation Traps (Frequently Tested!)
@@ -448,7 +457,7 @@ s[::-1]            # "1502ETOD" (reverse)</code></pre>
       <span class="tag tag-high">High Frequency</span>
     </div>
     <ul>
-      <li><strong>Boolean Operator Precedence:</strong> <code>not</code> (highest) -> <code>and</code> -> <code>or</code> (lowest). Always evaluate <code>not</code> first, then <code>and</code>, then <code>or</code>!</li>
+      <li><strong>Operator Precedence &amp; "Split at or" Strategy:</strong> Full order (highest to lowest): Arithmetic -> Comparisons (<code>&gt;, &lt;, ==, !=</code>) -> <code>not</code> (like <code>-</code>) -> <code>and</code> (like <code>*</code>) -> <code>or</code> (like <code>+</code>). <strong>Exam shortcut:</strong> draw slashes around every <code>or</code> to split the expression into independent chunks, evaluate <code>not</code> then <code>and</code> inside each chunk, and combine with <code>or</code> at the end (short-circuit: if the first chunk is <code>True</code>, Python skips the rest).</li>
       <li><strong><code>if / elif / else</code> Rules:</strong> Number of <code>if</code> keywords = number of independent decision sets. Inside one <code>if/elif/else</code> chain, Python executes <strong>only the first matching branch</strong> and skips the rest. Therefore, always place the <strong>strictest condition first</strong> (e.g., check <code>&gt;= 90</code> before <code>&gt;= 80</code>).</li>
       <li><strong>Indentation:</strong> 4 spaces (or consistent indent) defines code blocks. Missing/mismatched indentation raises <code>IndentationError</code>.</li>
       <li><strong>Packages:</strong> Installed via <code>pip3 install pkg</code>; imported via <code>import numpy as np</code> or <code>from math import sqrt</code>.</li>
@@ -514,6 +523,15 @@ elif score &gt;= 80:
         <tr><td><strong>F1-Score</strong></td><td><code>2 * (Prec * Rec) / (Prec + Rec)</code></td><td>Harmonic mean of Precision &amp; Recall. Rule of thumb: <strong>&gt; 0.90 good; &lt; 0.80 redevelop</strong>.</td></tr>
       </tbody>
     </table>
+
+    <div class="callout">
+      <strong>Real-World Trade-off — Precision vs. Recall:</strong>
+      <ul>
+        <li><strong>Accuracy Trap:</strong> On imbalanced datasets (e.g., 99% non-spam), predicting "not spam" every time gives 99% accuracy while catching zero spam.</li>
+        <li><strong>Optimize Precision (minimize FP):</strong> When False Positives are costly — e.g., <strong>spam filters</strong> (blocking an important job/bank email is worse than letting a few spam emails through) or kid-safe content filters.</li>
+        <li><strong>Optimize Recall (minimize FN):</strong> When False Negatives are costly — e.g., <strong>cancer screening</strong>, <strong>bank fraud detection</strong>, or airport security (missing a real case is catastrophic, while a false alarm just triggers a quick check).</li>
+      </ul>
+    </div>
 
     <h3>7 Factors for Successful AI Implementation (Why AI Fails, e.g., Air Canada Chatbot)</h3>
     <ol>
