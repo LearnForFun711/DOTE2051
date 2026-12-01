@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DOTE 2051C — Practice Exam Simulator</title>
+<style>
+  :root {
+    --bg: #FAFAFA;
+    --card: #FFFFFF;
+    --surface: #F3F4F6;
+    --ink: #1F2937;
+    --muted: #6B7280;
+    --border: #E5E7EB;
+    --border-soft: #D1D5DB;
+    --accent: #334155;
+    --accent-hover: #1E293B;
+    --ok-bg: #F0FDF4;
+    --ok-border: #86EFAC;
+    --err-bg: #FEF2F2;
+    --err-border: #FCA5A5;
+    --code-bg: #F3F4F6;
+    --code-ink: #111827;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.55;
+    font-size: 15px;
+  }
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--card);
+    color: var(--ink);
+    border-bottom: 1px solid var(--border-soft);
+    padding: 12px 20px;
+  }
+  .topbar-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+  .brand { font-weight: 700; font-size: 15px; color: var(--ink); }
+  .stats { font-size: 13px; color: var(--muted); display: flex; gap: 16px; align-items: center; }
+  .stats strong { color: var(--ink); }
+  .wrap { max-width: 900px; margin: 0 auto; padding: 24px 20px 64px; }
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    justify-content: space-between;
+    border: 1px solid var(--border);
+    background: var(--card);
+    padding: 12px 16px;
+    margin-bottom: 24px;
+  }
+  .filter-group { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 13px; }
+  select, button {
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    padding: 6px 12px;
+    border: 1px solid var(--border-soft);
+    background: var(--card);
+    color: var(--ink);
+    cursor: pointer;
+  }
+  button:hover { background: var(--surface); }
+  button.btn-primary { background: var(--accent); color: #FFFFFF; border-color: var(--accent); }
+  button.btn-primary:hover { background: var(--accent-hover); }
+  button.btn-danger { background: var(--surface); color: var(--ink); border-color: var(--border-soft); }
+  button.btn-sm { padding: 4px 10px; font-size: 12px; }
+  .section-hdr {
+    border-bottom: 1px solid var(--border-soft);
+    padding-bottom: 6px;
+    margin: 28px 0 16px;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .q-card {
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--border-soft);
+    padding: 16px 18px;
+    margin-bottom: 14px;
+    background: var(--card);
+  }
+  .q-card.correct { border-left-color: var(--ok-border); background: var(--ok-bg); }
+  .q-card.wrong { border-left-color: var(--err-border); background: var(--err-bg); }
+  .q-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11.5px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+  .q-tag { color: var(--accent); }
+  .q-text { font-weight: 600; margin-bottom: 12px; font-size: 15px; }
+  pre {
+    background: var(--code-bg);
+    color: var(--code-ink);
+    padding: 10px 12px;
+    overflow-x: auto;
+    font-family: "SFMono-Regular", Consolas, Menlo, monospace;
+    font-size: 13px;
+    line-height: 1.4;
+    margin: 8px 0 12px;
+    border: 1px solid var(--border);
+  }
+  code {
+    font-family: "SFMono-Regular", Consolas, Menlo, monospace;
+    font-size: 13px;
+    background: var(--surface);
+    padding: 1px 4px;
+    border: 1px solid var(--border);
+  }
+  pre code { background: none; border: none; padding: 0; color: inherit; }
+  .opts { display: flex; flex-direction: column; gap: 6px; margin-bottom: 10px; }
+  label.opt {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 8px 10px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    cursor: pointer;
+    font-size: 14px;
+  }
+  label.opt:hover { border-color: var(--accent); }
+  label.opt input { margin-top: 3px; }
+  label.opt.opt-correct { border-color: var(--ok-border); background: #DCFCE7; font-weight: 600; }
+  label.opt.opt-wrong { border-color: var(--err-border); background: #FEE2E2; }
+  .sa-input {
+    width: 100%;
+    min-height: 64px;
+    padding: 8px 10px;
+    border: 1px solid var(--border-soft);
+    font-family: inherit;
+    font-size: 14px;
+    margin-bottom: 8px;
+  }
+  .exp {
+    display: none;
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-top: 1px solid var(--border);
+    font-size: 13.5px;
+    background: var(--card);
+  }
+  .exp.show { display: block; }
+  .exp strong { color: var(--accent); }
+  .result-banner {
+    display: none;
+    border: 1px solid var(--border-soft);
+    background: var(--card);
+    padding: 16px 20px;
+    margin-bottom: 24px;
+  }
+  .result-banner.show { display: block; }
+  .result-banner h2 { font-size: 18px; margin-bottom: 4px; }
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">DOTE 2051C — PRACTICE EXAM (45 QUESTIONS)</div>
+    <div class="stats">
+      <span>Answered: <strong id="stat-ans">0 / 35</strong> MCQs</span>
+      <span>Score: <strong id="stat-score">--</strong></span>
+      <button class="btn-primary btn-sm" onclick="gradeAll()">Grade Exam</button>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="controls">
+    <div class="filter-group">
+      <label for="topicFilter"><strong>Filter by Topic:</strong></label>
+      <select id="topicFilter" onchange="applyFilter()">
+        <option value="all">All Topics (45 Questions)</option>
+        <option value="IS &amp; AI Facets">IS, IT, BA, DS &amp; AI Facets</option>
+        <option value="Innovation &amp; Tech">Moore's Law, GPT &amp; Disruptive Innovation</option>
+        <option value="Algorithms &amp; Platforms">Algorithms, E-Commerce, Recs &amp; Platforms</option>
+        <option value="Data &amp; APIs">Data, 5Vs &amp; APIs</option>
+        <option value="RDB, SQL &amp; NoSQL">RDB, SQL &amp; NoSQL / Graph DB</option>
+        <option value="Python">Python Output &amp; Bug Spotting</option>
+        <option value="AI, ML &amp; Metrics">AI, ML, Metrics &amp; Implementation (Week 9)</option>
+      </select>
+    </div>
+    <div class="filter-group">
+      <button onclick="showAllAnswers()">Reveal All Explanations</button>
+      <button class="btn-danger" onclick="resetExam()">Reset Exam</button>
+    </div>
+  </div>
+
+  <div class="result-banner" id="resultBanner">
+    <h2 id="resultTitle">Exam Results</h2>
+    <p id="resultSub"></p>
+  </div>
+
+  <div class="section-hdr">Part A: Multiple Choice Questions (35 Questions)</div>
+  <div id="mcq-container"></div>
+
+  <div class="section-hdr">Part B: Code Output Prediction, Bug Spotting &amp; Short Answer (10 Questions)</div>
+  <div id="sa-container"></div>
+</div>
+
+<script>
+const mcqs = [
+  // IS & AI Facets
+  {
+    id: 1, topic: "IS & AI Facets", high: true,
+    q: "Which discipline specifically focuses on developing new algorithms and tools (such as Doc2Vec embeddings) to convert raw data into structured information, requiring Statistics and CS/Software Engineering?",
+    opts: ["Information Technology (IT)", "Business Analytics (BA)", "Data Science", "Decision Support Systems (DSS)"],
+    ans: 2,
+    exp: "Data Science develops algorithms and tools to convert raw data into information (requiring Statistics + CS/SE). Business Analytics focuses on applying data for business decisions and profit."
+  },
+  {
+    id: 2, topic: "IS & AI Facets", high: true,
+    q: "According to Berente et al. (2021), which three facets distinguish modern AI from traditional IT?",
+    opts: ["Speed, Storage, and Scalability", "Autonomy, Learning, and Inscrutability", "Volume, Velocity, and Variety", "Descriptive, Predictive, and Prescriptive"],
+    ans: 1,
+    exp: "Berente et al. (2021) define AI via three facets: Autonomy (acts independently), Learning (improves from data/experience via emulation), and Inscrutability (black-box opacity, driving XAI)."
+  },
+  {
+    id: 3, topic: "IS & AI Facets", high: true,
+    q: "A traditional Decision Support System (DSS) recommends inventory orders to a manager who makes the final call, whereas an AI trading bot executes trades without human approval. Which Berente et al. (2021) facet does this illustrate?",
+    opts: ["Inscrutability", "Autonomy", "Emulation", "Explainable AI"],
+    ans: 1,
+    exp: "Autonomy refers to AI making independent decisions without human intervention, unlike traditional DSS which supports human decision-makers."
+  },
+  // Innovation & Tech
+  {
+    id: 4, topic: "Innovation & Tech", high: true,
+    q: "Moore's Law states that the number of transistors on a microchip doubles approximately every 2 years. What type of growth curve does this represent?",
+    opts: ["Linear growth (2, 4, 6, 8)", "Logarithmic growth", "Exponential growth (2, 4, 8, 16, 32)", "Logistic saturation"],
+    ans: 2,
+    exp: "Doubling every 2 years produces exponential growth (2 -> 4 -> 8 -> 16 -> 32), which combined with Big Data (post-2010) enabled modern AI."
+  },
+  {
+    id: 5, topic: "Innovation & Tech", high: true,
+    q: "Which statement about Disruptive Innovation is TRUE according to Prof. Lee's lectures?",
+    opts: [
+      "Disruptive innovation always requires inventing brand-new core technology.",
+      "Revolutionary technology is always immediately disruptive.",
+      "Disruptive innovation can combine existing technologies with a novel platform or business model.",
+      "Second movers cannot replicate disruptive business models."
+    ],
+    ans: 2,
+    exp: "Uber, Airbnb, Netflix, and Wikipedia used existing technologies (GPS, smartphones, internet) connected via novel platforms. Revolutionary tech (like the first car) is not always immediately disruptive, and second movers (Lyft) easily replicate models."
+  },
+  {
+    id: 6, topic: "Innovation & Tech", high: false,
+    q: "Improving the camera resolution and battery life of an existing smartphone line for current customers is an example of:",
+    opts: ["Exploration / Radical Innovation", "Exploitation / Sustaining (Incremental) Innovation", "General Purpose Technology", "Too New! Unintended Consequences"],
+    ans: 1,
+    exp: "Sustaining/incremental innovation relies on exploitation — improving existing products for existing customers."
+  },
+  // Algorithms & Platforms
+  {
+    id: 7, topic: "Algorithms & Platforms", high: true,
+    q: "Why did Google's PageRank outperform early web portals like Yahoo! and Lycos?",
+    opts: [
+      "Google hired more human editors to categorize web pages.",
+      "PageRank automatically ranked pages using backlink count and the importance of linking pages.",
+      "Google restricted search results to structured SQL databases only.",
+      "Yahoo! lacked an API for mobile phones."
+    ],
+    ans: 1,
+    exp: "Human curation failed to scale as the web grew. PageRank automated ranking via backlink count and link importance, driving Google to build GFS and MapReduce."
+  },
+  {
+    id: 8, topic: "Algorithms & Platforms", high: true,
+    q: "Which pair represents the two main DISADVANTAGES of E-commerce compared to physical retail?",
+    opts: [
+      "Atoms to bits & Clickstream data",
+      "Product uncertainty & Search cost",
+      "Network effects & Zero marginal cost",
+      "Cold-start problem & Long-tail market"
+    ],
+    ans: 1,
+    exp: "E-commerce pros are 'atoms to bits' (no physical shelf constraints) and clickstream data. Cons are product uncertainty (cannot inspect physically) and search cost."
+  },
+  {
+    id: 9, topic: "Algorithms & Platforms", high: true,
+    q: "A streaming service recommends a newly released movie to a user because its genre, director, and keywords match movies the user previously rated highly. Which method is this?",
+    opts: ["Collaborative Filtering", "Content-Based Filtering", "Reinforcement Learning", "Principal Component Analysis"],
+    ans: 1,
+    exp: "Content-Based Filtering matches item attributes/features to a user's own past preferences (avoiding the new-item cold-start problem, unlike pure Collaborative Filtering)."
+  },
+  {
+    id: 10, topic: "Algorithms & Platforms", high: true,
+    q: "Using Metcalfe's Law, n(n - 1) / 2, how many potential connections exist in a network with n = 8 users?",
+    opts: ["16", "28", "56", "64"],
+    ans: 1,
+    exp: "8 * (8 - 1) / 2 = 8 * 7 / 2 = 28 connections."
+  },
+  {
+    id: 11, topic: "Algorithms & Platforms", high: false,
+    q: "Which of the following is NOT one of the three defining properties of Information Goods?",
+    opts: ["Free (near-zero marginal cost)", "Perfect (identical copies)", "Instant (death of distance)", "Rivalrous (consumed by one user only)"],
+    ans: 3,
+    exp: "Information goods are Free, Perfect, and Instant. They are non-rivalrous (sharing a digital file does not deplete the original)."
+  },
+  // Data & APIs
+  {
+    id: 12, topic: "Data & APIs", high: true,
+    q: "Which statement about Structured vs. Unstructured data is emphasized in class?",
+    opts: [
+      "All numeric data is always structured, and all text is always unstructured.",
+      "JSON and XML are examples of strictly structured relational tables.",
+      "Text and numeric data can be either structured or unstructured depending on context.",
+      "Unstructured data is smaller in volume than structured data."
+    ],
+    ans: 2,
+    exp: "Context determines whether text/numbers are structured (e.g., an age column in a table) or unstructured (e.g., numbers inside a free-text customer review). JSON/XML/HTML are semi-structured."
+  },
+  {
+    id: 13, topic: "Data & APIs", high: true,
+    q: "In the 5Vs of Big Data, which 'V' refers to the trustworthiness, noise, and accuracy of the data?",
+    opts: ["Volume", "Velocity", "Variety", "Veracity"],
+    ans: 3,
+    exp: "Veracity = trustworthiness/quality/noise of data. Volume = scale, Velocity = speed, Variety = formats, Value = business utility."
+  },
+  {
+    id: 14, topic: "Data & APIs", high: true,
+    q: "In the Campus Cafe data quality case, why is treating a blank/NULL cell as 0 problematic?",
+    opts: [
+      "Blank means missing/unknown data, whereas 0 is an actual measured value, distorting averages and counts.",
+      "SQL cannot store the number 0 in numeric columns.",
+      "Blank cells automatically convert integers into booleans.",
+      "It violates Metcalfe's Law."
+    ],
+    ans: 0,
+    exp: "Missing data (blank/NULL) is not the same as a true zero; replacing NULL with 0 artificially lowers averages and skews analytics."
+  },
+  {
+    id: 15, topic: "Data & APIs", high: true,
+    q: "In Prof. Lee's Restaurant Analogy for APIs, what does the API represent?",
+    opts: [
+      "The Kitchen storing all ingredients",
+      "The Customer ordering food",
+      "The Server/Waiter taking the request to the kitchen and returning the response",
+      "The Restaurant building"
+    ],
+    ans: 2,
+    exp: "Application = Customer + Menu; Database/System = Kitchen; API = Server/Waiter mediating requests and responses securely."
+  },
+  {
+    id: 16, topic: "Data & APIs", high: false,
+    q: "Which is NOT one of the 4 key reasons companies provide APIs?",
+    opts: ["Security (hiding DB internals)", "Standardization (HTTP methods)", "Efficiency vs. fragile web scraping", "Eliminating the need for Primary Keys"],
+    ans: 3,
+    exp: "The 4 reasons for APIs are Security, Standardization, Efficiency (vs. scraping), and Monetization."
+  },
+  // RDB, SQL & NoSQL
+  {
+    id: 17, topic: "RDB, SQL & NoSQL", high: true,
+    q: "What is the primary purpose of a Foreign Key (FK) in a Relational Database?",
+    opts: [
+      "To encrypt passwords in a table",
+      "To link a row in one table to the Primary Key of another table",
+      "To allow schemaless horizontal scaling",
+      "To replace the SELECT statement"
+    ],
+    ans: 1,
+    exp: "A Primary Key uniquely identifies each row in its own table; a Foreign Key references a Primary Key in another table to establish relationships."
+  },
+  {
+    id: 18, topic: "RDB, SQL & NoSQL", high: true,
+    q: "Which is a major advantage of NoSQL databases over traditional Relational Databases (RDB)?",
+    opts: [
+      "Strict predefined schema with fixed column types",
+      "Stronger ACID data consistency across complex multi-table joins",
+      "Schemaless flexibility, fast queries without joins, and easy horizontal scaling",
+      "Guaranteed zero duplicate data"
+    ],
+    ans: 2,
+    exp: "NoSQL offers flexibility (schemaless), speed, and easy horizontal scaling, whereas RDB excels at data consistency but scales vertically (harder to scale)."
+  },
+  {
+    id: 19, topic: "RDB, SQL & NoSQL", high: true,
+    q: "In a Graph Database (e.g., Neo4j used by social networks), what represent entities (users, cities) and relationships ('follows', 'friends')?",
+    opts: ["Tables and Foreign Keys", "Nodes and Edges", "Features and Labels", "Tuples and Attributes"],
+    ans: 1,
+    exp: "Graph DBs use Nodes (entities with properties) and Edges (directed or undirected relationships)."
+  },
+  {
+    id: 20, topic: "RDB, SQL & NoSQL", high: false,
+    q: "According to Ogden (1986), what is the correct sequence of the 3 steps for querying data?",
+    opts: [
+      "Query writing -> Query translation -> Query formulation",
+      "Query formulation -> Query translation -> Query writing",
+      "Query translation -> Query formulation -> Query writing",
+      "Query execution -> Query formulation -> Query indexing"
+    ],
+    ans: 1,
+    exp: "Ogden (1986): (1) Query formulation (natural language need) -> (2) Query translation (schema terms) -> (3) Query writing (executable SQL)."
+  },
+  // Python
+  {
+    id: 21, topic: "Python", high: true,
+    q: "Which of the following is the ONLY mutable data type among the 5 core Python types taught in class (int, float, str, bool, list)?",
+    opts: ["str", "bool", "float", "list"],
+    ans: 3,
+    exp: "int, float, str, and bool are immutable. list is the ONLY mutable core type covered."
+  },
+  {
+    id: 22, topic: "Python", high: true,
+    q: "Which Python variable name is INVALID?",
+    opts: ["_total_sales", "sales_2026", "2026_sales", "TotalSales"],
+    ans: 2,
+    exp: "Variable names must start with a letter or underscore (_); they CANNOT start with a digit."
+  },
+  {
+    id: 23, topic: "Python", high: true,
+    q: "What is the output of: print(True + True + False, 4 / 2)?",
+    opts: ["2 2", "2 2.0", "True 2", "TypeError"],
+    ans: 1,
+    exp: "True == 1 and False == 0, so True + True + False = 2. Standard division (/) in Python 3 ALWAYS returns a float (2.0)."
+  },
+  {
+    id: 24, topic: "Python", high: true,
+    q: "What is the evaluation order (precedence) of Python boolean operators from highest to lowest?",
+    opts: ["and -> or -> not", "or -> and -> not", "not -> and -> or", "Left to right with equal precedence"],
+    ans: 2,
+    exp: "Boolean operator precedence is strictly: not (highest) -> and -> or (lowest)."
+  },
+  {
+    id: 25, topic: "Python", high: true,
+    q: "What does x.sort() return when called on a Python list x = [3, 1, 2]?",
+    opts: ["[1, 2, 3]", "[3, 2, 1]", "None (it modifies x in-place)", "A new sorted copy while leaving x unchanged"],
+    ans: 2,
+    exp: "list.sort() sorts the list in-place and returns None. sorted(x) returns a new sorted list without modifying x."
+  },
+  // AI, ML & Metrics (Week 9)
+  {
+    id: 26, topic: "AI, ML & Metrics", high: true,
+    q: "Where do all current real-world AI systems (image recognition, ChatGPT, AlphaGo) sit in the ANI / AGI / ASI classification?",
+    opts: ["ANI (Artificial Narrow Intelligence)", "AGI (Artificial General Intelligence)", "ASI (Artificial Superintelligence)", "System 2 Logic AI"],
+    ans: 0,
+    exp: "Current AI is ANI (Narrow/Weak AI) — strong in specific domains, lacking human-level general autonomy (AGI)."
+  },
+  {
+    id: 27, topic: "AI, ML & Metrics", high: true,
+    q: "Polanyi's Paradox ('We know more than we can tell') explains why:",
+    opts: [
+      "SQL databases scale better vertically than horizontally.",
+      "Explicit rule-based System 2 programming struggles with intuitive tasks like recognizing a cat, motivating statistics-based ML.",
+      "Generative AI cannot produce text or images.",
+      "APIs are faster than web scraping."
+    ],
+    ans: 1,
+    exp: "Humans recognize a cat intuitively (System 1) without being able to write explicit rules (System 2), motivating statistical ML/neural networks."
+  },
+  {
+    id: 28, topic: "AI, ML & Metrics", high: true,
+    q: "Which Machine Learning paradigm requires BOTH Features (inputs) and Labels (correct answers) in the training dataset?",
+    opts: ["Unsupervised ML", "Supervised ML", "Reinforcement Learning", "Principal Component Analysis (PCA)"],
+    ans: 1,
+    exp: "Supervised ML trains on labeled data (Classification for discrete labels, Regression for continuous labels). Unsupervised ML has no labels."
+  },
+  {
+    id: 29, topic: "AI, ML & Metrics", high: true,
+    q: "A bank groups customers into 5 segments based on spending behavior WITHOUT any pre-existing segment labels. Which algorithm fits this task?",
+    opts: ["K-Means Clustering (Unsupervised ML)", "Support Vector Machine (Supervised Classification)", "Linear Regression (Supervised Regression)", "Reinforcement Learning"],
+    ans: 0,
+    exp: "No labels -> Unsupervised ML. Grouping similar observations is Clustering (K-Means)."
+  },
+  {
+    id: 30, topic: "AI, ML & Metrics", high: true,
+    q: "Why do Word Embeddings outperform simple Word Count (term frequency) in NLP?",
+    opts: [
+      "Word counts cannot run in Python.",
+      "Word counts fail to handle negation ('not great') and synonyms, whereas embeddings capture semantic similarity (king - queen = man - woman).",
+      "Word embeddings require zero training data.",
+      "Word counts only work on SQL databases."
+    ],
+    ans: 1,
+    exp: "Prof. Lee highlighted that simple word frequency fails on negation and synonyms, whereas word embeddings group semantically similar words."
+  },
+  {
+    id: 31, topic: "AI, ML & Metrics", high: true,
+    q: "In a medical screening test, missing a sick patient (False Negative) is far worse than a false alarm (False Positive). Which metric directly measures the fraction of actual positives the model caught?",
+    opts: ["Accuracy", "Precision (PPV)", "Recall (Sensitivity / TPR)", "Specificity"],
+    ans: 2,
+    exp: "Recall = TP / (TP + FN) measures what fraction of actual positives were identified. Precision = TP / (TP + FP) measures accuracy of positive predictions."
+  },
+  {
+    id: 32, topic: "AI, ML & Metrics", high: true,
+    q: "According to Prof. Lee's rule of thumb for the F1-score, when should a model typically be redeveloped?",
+    opts: ["When F1 > 0.90", "When F1 < 0.80", "When F1 == 1.0", "Only when Accuracy is 0%"],
+    ans: 1,
+    exp: "Prof. Lee's rule of thumb: F1 > 0.90 is generally good; F1 < 0.80 indicates the model should be redeveloped."
+  },
+  {
+    id: 33, topic: "AI, ML & Metrics", high: true,
+    q: "What does 'GPT' stand for in ChatGPT?",
+    opts: [
+      "General Purpose Technology",
+      "Generative Pre-trained Transformer",
+      "Global Processing Terminal",
+      "Graph Pattern Translator"
+    ],
+    ans: 1,
+    exp: "In ChatGPT, GPT stands for Generative Pre-trained Transformer (distinct from GPT = General Purpose Technology in economics)."
+  },
+  {
+    id: 34, topic: "AI, ML & Metrics", high: true,
+    q: "Which concept describes using AI to collaborate with and empower human domain experts rather than blindly replacing them?",
+    opts: ["Artificial Superintelligence (ASI)", "Intelligence Augmentation (IA)", "Task/Point Solution Lens", "Cold-Start Filtering"],
+    ans: 1,
+    exp: "Intelligence Augmentation (IA) uses IT/AI to augment human domain experts' judgment."
+  },
+  {
+    id: 35, topic: "AI, ML & Metrics", high: true,
+    q: "Why did the Air Canada chatbot incident (or male-only X-ray training bias) occur from an AI implementation perspective?",
+    opts: [
+      "Using 10-fold cross-validation instead of 5-fold",
+      "Treating AI as an isolated point solution with poor data/contextualization and lack of governance/oversight",
+      "Using too much computing power under Moore's Law",
+      "Storing customer names in a Relational Database"
+    ],
+    ans: 1,
+    exp: "AI failures stem from point-solution thinking (ignoring system inter-dependencies), biased/unclean data, lack of fine-tuning, and missing human/CIO oversight."
+  }
+];
+
+const shortAnswers = [
+  {
+    id: "SA1", topic: "Python", high: true,
+    q: "Predict the exact output of the following Python code:",
+    code: `nums = [10, 20, 30]\nnums.append([40, 50])\nprint(len(nums), nums[-1][0])`,
+    ansText: "4 40",
+    exp: "append([40, 50]) adds ONE nested list element at index 3, so nums becomes [10, 20, 30, [40, 50]] (len = 4). nums[-1] is [40, 50], and nums[-1][0] is 40."
+  },
+  {
+    id: "SA2", topic: "Python", high: true,
+    q: "Predict the exact output of this Python string & slicing snippet (watch out for string immutability!):",
+    code: `course = "dote2051"\ncourse.upper()\nprint(course[0:4] + "-" + course[-2:])`,
+    ansText: "dote-51",
+    exp: "Strings are immutable! course.upper() returns a temporary copy that is NOT assigned back to course. So course remains 'dote2051'. course[0:4] is 'dote', course[-2:] is '51' -> 'dote-51'."
+  },
+  {
+    id: "SA3", topic: "Python", high: true,
+    q: "Predict the exact output of this Boolean logic expression:",
+    code: `a = 5\nb = 12\nprint(a > 10 or b > 10 and not (a == 5))`,
+    ansText: "False",
+    exp: "Precedence: not -> and -> or. (a == 5) is True -> not True is False. (b > 10 and False) is (True and False) = False. Finally, (a > 10 or False) is (False or False) = False."
+  },
+  {
+    id: "SA4", topic: "Python", high: true,
+    q: "Spot the bug and predict the exact output when score = 92:",
+    code: `score = 92\nif score >= 60:\n    print("Pass")\nelif score >= 90:\n    print("A")\nelse:\n    print("Fail")`,
+    ansText: "Output: Pass | Bug: Broadest condition (score >= 60) is placed before strictest condition (score >= 90).",
+    exp: "In an if/elif/else chain, Python executes ONLY the first True branch and skips the rest. Since 92 >= 60 is True, it prints 'Pass' and never reaches elif score >= 90."
+  },
+  {
+    id: "SA5", topic: "Python", high: true,
+    q: "Predict the exact output of this list manipulation code:",
+    code: `x = [1, 2, 3]\ny = x\ny.extend([4, 5])\nval = x.pop(1)\nprint(x, val)`,
+    ansText: "[1, 3, 4, 5] 2",
+    exp: "y = x points to the same mutable list. extend([4, 5]) adds 4 and 5 -> [1, 2, 3, 4, 5]. x.pop(1) removes and returns index 1 (which is 2), leaving [1, 3, 4, 5]."
+  },
+  {
+    id: "SA6", topic: "RDB, SQL & NoSQL", high: true,
+    q: "Given table films(title, country, duration), what does this SQL query return?",
+    code: `SELECT DISTINCT country AS origin\nFROM films\nWHERE duration > 120 AND title LIKE '%a';`,
+    ansText: "Unique country names (renamed column 'origin') for films longer than 120 minutes whose title ends with 'a'.",
+    exp: "DISTINCT removes duplicate countries; AS origin renames the output column; LIKE '%a' matches any title ending with 'a'."
+  },
+  {
+    id: "SA7", topic: "RDB, SQL & NoSQL", high: true,
+    q: "Spot the SQL error/missing clause when joining employees(id, name, dept_id) and departments(id, dept_name):",
+    code: `SELECT name, dept_name\nFROM employees\nJOIN departments;`,
+    ansText: "Missing ON join condition (e.g., ON employees.dept_id = departments.id).",
+    exp: "Without ON employees.dept_id = departments.id (linking FK to PK), SQL produces a Cartesian product (every employee paired with every department) or syntax error."
+  },
+  {
+    id: "SA8", topic: "AI, ML & Metrics", high: true,
+    q: "Given a Confusion Matrix with TP = 150, FP = 15, FN = 30, TN = 80, calculate Precision and Recall (show fractions and percentages).",
+    code: `Actual Positive: TP = 150, FN = 30\nActual Negative: FP = 15,  TN = 80`,
+    ansText: "Precision = 150 / (150 + 15) = 150 / 165 = 90.9% | Recall = 150 / (150 + 30) = 150 / 180 = 83.3%",
+    exp: "Precision = TP / (TP + FP) = 150/165 = 90.9%. Recall = TP / (TP + FN) = 150/180 = 83.3%. Accuracy = (150+80)/275 = 83.6%."
+  },
+  {
+    id: "SA9", topic: "Innovation & Tech", high: true,
+    q: "Short Answer: Explain why Uber is considered a Disruptive Innovation even though it did NOT invent GPS, smartphones, or digital maps. Also name two challenges disruptive firms face.",
+    ansText: "Uber combined existing technologies with a novel platform connecting riders and drivers, transforming the taxi market. Challenges: (1) Easy replication by second movers (Lyft/Didi); (2) Unintended consequences ('Too New!' — regulatory pushback, lawsuits, protests).",
+    exp: "Prof. Lee repeatedly emphasizes that disruptive innovation does not require new technology, and that survival requires continuous innovation."
+  },
+  {
+    id: "SA10", topic: "AI, ML & Metrics", high: true,
+    q: "Short Answer: List 4 of the 7 factors Prof. Lee identified for successful AI implementation in business.",
+    ansText: "Any 4 of: (1) System lens (vs. point solution), (2) Data quality & quantity (avoid bias), (3) Domain expert collaboration / Intelligence Augmentation (IA), (4) CIO/CTO leadership, (5) Interpretability & Analytic Translators, (6) Agile/innovation culture, (7) Algorithm selection & preprocessing skills.",
+    exp: "All 7 factors come directly from Lecture 9 (Week 9) and lecture_ai_261015.pptx Slides 59–75."
+  }
+];
+
+function render() {
+  const mcqEl = document.getElementById("mcq-container");
+  mcqEl.innerHTML = mcqs.map(m => `
+    <div class="q-card" id="q-${m.id}" data-topic="${m.topic}">
+      <div class="q-meta">
+        <span>Q${m.id} | ${m.topic}</span>
+        ${m.high ? '<span class="q-tag">[HIGH FREQUENCY]</span>' : ''}
+      </div>
+      <div class="q-text">${m.q}</div>
+      <div class="opts">
+        ${m.opts.map((o, idx) => `
+          <label class="opt" id="opt-${m.id}-${idx}">
+            <input type="radio" name="q${m.id}" value="${idx}" onchange="updateCount()">
+            <span>${String.fromCharCode(65 + idx)}. ${o}</span>
+          </label>
+        `).join("")}
+      </div>
+      <button class="btn-sm" onclick="checkOne(${m.id})">Check Answer</button>
+      <div class="exp" id="exp-${m.id}"><strong>Explanation:</strong> ${m.exp}</div>
+    </div>
+  `).join("");
+
+  const saEl = document.getElementById("sa-container");
+  saEl.innerHTML = shortAnswers.map(s => `
+    <div class="q-card" id="sa-${s.id}" data-topic="${s.topic}">
+      <div class="q-meta">
+        <span>${s.id} | ${s.topic}</span>
+        ${s.high ? '<span class="q-tag">[HIGH FREQUENCY]</span>' : ''}
+      </div>
+      <div class="q-text">${s.q}</div>
+      ${s.code ? `<pre><code>${s.code}</code></pre>` : ''}
+      <textarea class="sa-input" placeholder="Write your predicted output or short answer here..."></textarea>
+      <button class="btn-sm" onclick="toggleSA('${s.id}')">Show Model Answer</button>
+      <div class="exp" id="exp-${s.id}">
+        <p><strong>Model Answer:</strong> ${s.ansText}</p>
+        <p style="margin-top:4px;"><strong>Explanation:</strong> ${s.exp}</p>
+      </div>
+    </div>
+  `).join("");
+}
+
+function updateCount() {
+  let answered = 0;
+  mcqs.forEach(m => {
+    if (document.querySelector(`input[name="q${m.id}"]:checked`)) answered++;
+  });
+  document.getElementById("stat-ans").textContent = `${answered} / ${mcqs.length}`;
+}
+
+function checkOne(id) {
+  const m = mcqs.find(x => x.id === id);
+  const card = document.getElementById(`q-${id}`);
+  const sel = document.querySelector(`input[name="q${id}"]:checked`);
+  m.opts.forEach((_, idx) => {
+    const lbl = document.getElementById(`opt-${id}-${idx}`);
+    lbl.classList.remove("opt-correct", "opt-wrong");
+    if (idx === m.ans) lbl.classList.add("opt-correct");
+  });
+  card.classList.remove("correct", "wrong");
+  if (sel) {
+    const val = parseInt(sel.value, 10);
+    if (val === m.ans) {
+      card.classList.add("correct");
+    } else {
+      card.classList.add("wrong");
+      document.getElementById(`opt-${id}-${val}`).classList.add("opt-wrong");
+    }
+  }
+  document.getElementById(`exp-${id}`).classList.add("show");
+}
+
+function toggleSA(id) {
+  document.getElementById(`exp-${id}`).classList.toggle("show");
+}
+
+function gradeAll() {
+  let score = 0;
+  mcqs.forEach(m => {
+    checkOne(m.id);
+    const sel = document.querySelector(`input[name="q${m.id}"]:checked`);
+    if (sel && parseInt(sel.value, 10) === m.ans) score++;
+  });
+  shortAnswers.forEach(s => document.getElementById(`exp-${s.id}`).classList.add("show"));
+  const pct = Math.round((score / mcqs.length) * 100);
+  document.getElementById("stat-score").textContent = `${score} / ${mcqs.length} (${pct}%)`;
+  const banner = document.getElementById("resultBanner");
+  document.getElementById("resultTitle").textContent = `MCQ Score: ${score} / ${mcqs.length} (${pct}%)`;
+  document.getElementById("resultSub").textContent = "Review any red-highlighted questions and compare your Part B answers against the model solutions below.";
+  banner.classList.add("show");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function showAllAnswers() {
+  mcqs.forEach(m => checkOne(m.id));
+  shortAnswers.forEach(s => document.getElementById(`exp-${s.id}`).classList.add("show"));
+}
+
+function resetExam() {
+  document.querySelectorAll('input[type="radio"]').forEach(r => r.checked = false);
+  document.querySelectorAll('.sa-input').forEach(t => t.value = "");
+  document.querySelectorAll('.q-card').forEach(c => c.classList.remove("correct", "wrong"));
+  document.querySelectorAll('label.opt').forEach(l => l.classList.remove("opt-correct", "opt-wrong"));
+  document.querySelectorAll('.exp').forEach(e => e.classList.remove("show"));
+  document.getElementById("resultBanner").classList.remove("show");
+  document.getElementById("stat-score").textContent = "--";
+  updateCount();
+}
+
+function applyFilter() {
+  const val = document.getElementById("topicFilter").value;
+  document.querySelectorAll(".q-card").forEach(c => {
+    c.style.display = (val === "all" || c.dataset.topic === val) ? "block" : "none";
+  });
+}
+
+render();
+</script>
+</body>
+</html>

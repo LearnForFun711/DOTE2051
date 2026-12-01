@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DOTE 2051C — Business Information Systems | Exam Study Guide</title>
+<style>
+  :root {
+    --bg: #FAFAFA;
+    --card: #FFFFFF;
+    --surface: #F3F4F6;
+    --ink: #1F2937;
+    --muted: #6B7280;
+    --border: #E5E7EB;
+    --accent: #334155;
+    --accent-soft: #64748B;
+    --code-bg: #F3F4F6;
+    --code-ink: #111827;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.6;
+    font-size: 15px;
+  }
+  .wrap {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 36px 24px 64px;
+    background: var(--card);
+    border-left: 1px solid var(--border);
+    border-right: 1px solid var(--border);
+  }
+  header {
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 18px;
+    margin-bottom: 24px;
+  }
+  .kicker {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+  h1 {
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    line-height: 1.25;
+    color: var(--ink);
+    margin-bottom: 10px;
+  }
+  .meta-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .meta-bar strong { color: var(--ink); font-weight: 600; }
+  .exam-box {
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent-soft);
+    background: var(--surface);
+    padding: 14px 18px;
+    margin-bottom: 24px;
+  }
+  .exam-box h2 {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 6px;
+  }
+  .exam-box ul { margin-left: 18px; font-size: 14px; color: var(--ink); }
+  nav.toc {
+    border: 1px solid var(--border);
+    background: var(--bg);
+    padding: 16px 20px;
+    margin-bottom: 32px;
+  }
+  .toc-title {
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-bottom: 10px;
+    color: var(--muted);
+  }
+  .toc-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 6px 18px;
+    font-size: 13.5px;
+  }
+  .toc-grid a { color: var(--accent); text-decoration: none; }
+  .toc-grid a:hover { text-decoration: underline; }
+  section.mod {
+    margin-bottom: 36px;
+    border-top: 1px solid var(--border);
+    padding-top: 20px;
+  }
+  .mod-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+  h2.mod-title { font-size: 19px; font-weight: 700; color: var(--ink); }
+  .tag {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    padding: 2px 7px;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    background: var(--surface);
+    white-space: nowrap;
+  }
+  .tag-high { color: var(--accent); border-color: #CBD5E1; background: var(--surface); }
+  h3 { font-size: 15px; font-weight: 600; margin: 16px 0 6px; color: var(--accent); }
+  p { margin-bottom: 10px; }
+  ul, ol { margin: 0 0 12px 20px; }
+  li { margin-bottom: 4px; }
+  table { width: 100%; border-collapse: collapse; margin: 12px 0 16px; font-size: 13.5px; }
+  th, td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; vertical-align: top; }
+  th { background: var(--surface); color: var(--ink); font-weight: 600; font-size: 12.5px; }
+  tr:nth-child(even) td { background: #FAFAFA; }
+  .callout { border-left: 3px solid var(--accent-soft); background: var(--surface); padding: 10px 14px; margin: 12px 0; font-size: 14px; }
+  .callout-red { border-left-color: #94A3B8; background: var(--surface); }
+  pre {
+    background: var(--code-bg);
+    color: var(--code-ink);
+    padding: 12px 14px;
+    overflow-x: auto;
+    font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+    font-size: 13px;
+    line-height: 1.45;
+    margin: 10px 0 14px;
+    border: 1px solid var(--border);
+  }
+  code {
+    font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+    font-size: 13px;
+    background: var(--surface);
+    padding: 1px 4px;
+    border: 1px solid var(--border);
+  }
+  pre code { background: none; border: none; padding: 0; color: inherit; }
+  .back-top { display: inline-block; margin-top: 8px; font-size: 12.5px; color: var(--muted); text-decoration: none; }
+  .back-top:hover { color: var(--ink); text-decoration: underline; }
+  @media print {
+    .wrap { max-width: 100%; padding: 0; border: none; }
+    nav.toc, .back-top { display: none; }
+    section.mod { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap" id="top">
+  <header>
+    <div class="kicker">CUHK Business School | DOTE 2051C | Complete Exam Review</div>
+    <h1>Business Information Systems — Study Guide</h1>
+    <div class="meta-bar">
+      <span><strong>Instructor:</strong> Prof. Myunghwan Lee</span>
+      <span><strong>Exam Date:</strong> Dec 2, 2026 (60% of Grade)</span>
+      <span><strong>Format:</strong> Paper-based, No Electronics, 1 A4 Sheet (Front &amp; Back)</span>
+      <span><strong>Coverage:</strong> Lectures 1–9, All Slide Decks &amp; Class Activities</span>
+    </div>
+  </header>
+
+  <div class="exam-box">
+    <h2>Exam Format &amp; Professor's Repeated Emphasis</h2>
+    <ul>
+      <li><strong>Question Types:</strong> Multiple Choice Questions (MCQs), Short Answer Questions, and Code Output Prediction / Bug Spotting (Python &amp; SQL). You will <strong>NOT</strong> write full programs from scratch; you must read code, trace logic, and predict outputs or spot errors.</li>
+      <li><strong>Highest-Weighted Topics (Repeated Across Multiple Lectures):</strong> (1) IS vs. IT vs. BA vs. Data Science vs. AI; (2) Berente et al. (2021) 3 AI Facets; (3) Moore's Law &amp; General Purpose Technology; (4) Disruptive Innovation (existing tech + platform); (5) Algorithms, PageRank, E-Commerce &amp; Recommendation Systems; (6) Platform Business &amp; Metcalfe's Law; (7) Data Hierarchy, 5Vs &amp; APIs; (8) RDB vs. NoSQL &amp; SQL Queries; (9) Python Types, Mutability, Slicing &amp; Control Flow; (10) AI/ML Taxonomy, Confusion Matrix (Precision/Recall/F1) &amp; 7 AI Implementation Factors.</li>
+    </ul>
+  </div>
+
+  <nav class="toc">
+    <div class="toc-title">Table of Contents (12 Modules)</div>
+    <div class="toc-grid">
+      <a href="#m1">01. IS, IT, BA, Data Science &amp; AI [HIGH]</a>
+      <a href="#m2">02. AI History, Moore's Law &amp; GPT [HIGH]</a>
+      <a href="#m3">03. Disruptive Innovation [HIGH]</a>
+      <a href="#m4">04. Algorithms, PageRank &amp; E-Commerce [HIGH]</a>
+      <a href="#m5">05. Platform Business &amp; Network Effects [HIGH]</a>
+      <a href="#m6">06. Data, Big Data (5Vs) &amp; Data Quality [HIGH]</a>
+      <a href="#m7">07. Application Programming Interfaces (APIs) [HIGH]</a>
+      <a href="#m8">08. RDB, SQL &amp; NoSQL / Graph DB [HIGH]</a>
+      <a href="#m9">09. Business Analytics &amp; Python Basics [HIGH]</a>
+      <a href="#m10">10. Python Lists, Functions &amp; Methods [HIGH]</a>
+      <a href="#m11">11. Python Logic, Control Flow &amp; Filtering [HIGH]</a>
+      <a href="#m12">12. AI, Machine Learning, Metrics &amp; Implementation [HIGH]</a>
+    </div>
+  </nav>
+
+  <!-- MODULE 1 -->
+  <section class="mod" id="m1">
+    <div class="mod-head">
+      <h2 class="mod-title">01. Information Systems &amp; Related Disciplines</h2>
+      <span class="tag tag-high">High Frequency</span>
+    </div>
+    <p>An <strong>Information System (IS)</strong> collects, processes, stores, analyzes, and disseminates information for a specific purpose, incorporating a feedback mechanism (e.g., Campus Cafe POS, airline reservation systems).</p>
+    <table>
+      <thead>
+        <tr><th>Concept</th><th>Core Definition &amp; Focus</th><th>Key Distinction / Example</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Information Technology (IT)</strong></td><td>Computer-based hardware/software tools used to support tasks.</td><td>Subset of IS. Example: Decision Support System (DSS) assists human decision-makers.</td></tr>
+        <tr><td><strong>Business Analytics (BA)</strong></td><td>Using data and quantitative methods to make business decisions and generate profit.</td><td>Requires <strong>tech skills</strong> (SQL, Python, R, Tableau) + <strong>communication/problem-solving</strong> (HBS).</td></tr>
+        <tr><td><strong>Data Science</strong></td><td>Develops new algorithms, models, and tools to convert raw data into structured information.</td><td>Needs Statistics + CS/Software Engineering. Example: Word/Doc2Vec embeddings.</td></tr>
+        <tr><td><strong>Artificial Intelligence (AI)</strong></td><td>A broad system/phenomenon enabling machines to perform cognitive tasks, not just one single tool.</td><td>Goes beyond traditional IT by acting autonomously and learning from data.</td></tr>
+      </tbody>
+    </table>
+    <h3>Berente et al. (2021) — Managing Artificial Intelligence (3 Defining Facets of AI vs. Traditional IT)</h3>
+    <ul>
+      <li><strong>Autonomy:</strong> Traditional IT (e.g., DSS) supports humans; AI makes independent decisions without human intervention (e.g., autonomous trading, self-driving).</li>
+      <li><strong>Learning:</strong> Traditional IT executes fixed rules; AI improves through training on data or trial-and-error (Reinforcement Learning) via <strong>emulation</strong> of human cognition.</li>
+      <li><strong>Inscrutability (Black Box):</strong> AI decision logic is opaque to humans, creating trust and accountability risks and motivating <strong>Explainable AI (XAI)</strong>.</li>
+    </ul>
+    <a class="back-top" href="#top">Back to Top</a>
+  </section>
+
+  <!-- MODULE 2 -->
+  <section class="mod" id="m2">
+    <div class="mod-head">
+      <h2 class="mod-title">02. Why AI Now? Moore's Law &amp; General Purpose Technology</h2>
+      <span class="tag tag-high">High Frequency</span>
+    </div>
+    <h3>Two Core Drivers of Modern AI</h3>
+    <ol>
+      <li><strong>Big Data Explosion:</strong> Over 90–95% of the world's data was generated after 2010/2011 (social media, smartphones, IoT, clickstreams).</li>
+      <li><strong>Computing Power (Moore's Law):</strong> Transistors per microchip double roughly every 2 years — <strong>exponential growth</strong> (<code>2 -> 4 -> 8 -> 16 -> 32</code>), alongside specialized GPUs.</li>
+    </ol>
+    <h3>General Purpose Technology (GPT) &amp; Industrial Revolutions</h3>
+    <ul>
+      <li><strong>GPT Definition:</strong> A foundational technology that reshapes the entire economy across industry sectors and job functions (Steam engine, Railroad, Electricity, Cars, Computers, Internet, Mobile Phones, <strong>AI</strong>).</li>
+      <li><strong>4 Industrial Revolutions:</strong> 1st (Steam/Mechanization) -> 2nd (Electricity/Mass Production) -> 3rd (Electronics/IT/Automation) -> 4th (AI/Cyber-Physical Systems).</li>
+    </ul>
+    <a class="back-top" href="#top">Back to Top</a>
+  </section>
+
+  <!-- MODULE 3 -->
+  <section class="mod" id="m3">
+    <div class="mod-head">
+      <h2 class="mod-title">03. Disruptive Innovation</h2>
+      <span class="tag tag-high">High Frequency</span>
+    </div>
+    <table>
+      <thead>
+        <tr><th>Dimension</th><th>Incremental / Sustaining (Exploitation)</th><th>Disruptive / Radical (Exploration)</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Mechanism</strong></td><td>Improves existing products/services for current customers (faster, cheaper, better specs).</td><td>Redefines the value proposition, creates new markets, or displaces incumbents.</td></tr>
+        <tr><td><strong>Examples</strong></td><td>iPhone 15 -> iPhone 16, faster CPUs.</td><td>Uber, Airbnb, Netflix, Wikipedia, Minecraft, Digital cameras (displaced Kodak).</td></tr>
+      </tbody>
+    </table>
+    <div class="callout callout-red">
+      <strong>Exam Trap — Tech vs. Disruption:</strong>
+      <ul>
+        <li><strong>Revolutionary tech is NOT always disruptive:</strong> The first automobile was revolutionary technology, but too expensive to disrupt horse carriages immediately until mass production.</li>
+        <li><strong>Disruptive innovation does NOT require brand-new technology:</strong> Uber (GPS + smartphones + maps), Airbnb, Netflix, and Wikipedia combined <strong>existing technologies</strong> with a <strong>novel platform/business model</strong>.</li>
+        <li><strong>Two Major Challenges:</strong> (1) Easy replication by second movers (Uber vs. Lyft/Didi); (2) Unintended consequences ("Too New!": regulatory gray areas, lawsuits, taxi protests). <strong>Survival rule:</strong> Keep innovating.</li>
+      </ul>
+    </div>
+    <a class="back-top" href="#top">Back to Top</a>
+  </section>
+
+  <!-- MODULE 4 -->
+  <section class="mod" id="m4">
+    <div class="mod-head">
+      <h2 class="mod-title">04. Algorithms, PageRank, E-Commerce &amp; Recommendations</h2>
+      <span class="tag tag-high">High Frequency</span>
+    </div>
+    <h3>Algorithms &amp; Google PageRank</h3>
+    <ul>
+      <li><strong>Algorithm:</strong> A finite sequence of <strong>unambiguous</strong> instructions requiring Input, Output, and defined Steps/Conditions.</li>
+      <li><strong>Why Google Beat Yahoo!/Lycos:</strong> Early directories relied on human curation, which failed to scale as web pages exploded. <strong>PageRank</strong> automated ranking using (1) <strong>number of backlinks</strong> and (2) <strong>importance of linking pages</strong>. Processing the whole web drove <strong>GFS, MapReduce, Hadoop/HDFS, and Spark</strong>.</li>
+    </ul>
+    <h3>E-Commerce Economics &amp; Long-Tail Market</h3>
+    <ul>
+      <li><strong>Advantages (+):</strong> <em>Atoms to bits</em> (no physical shelf-space or rent constraints) + <em>Clickstream data</em> (tracks every browse/hover, not just purchases).</li>
+      <li><strong>Disadvantages (-):</strong> <em>Product uncertainty</em> (cannot touch/try before buying) + <em>Search cost</em> (too many choices).</li>
+      <li><strong>Long-Tail Market (Anderson, 2006):</strong> Unlimited digital shelf space lets niche products collectively capture massive market share alongside hits.</li>
+    </ul>
+    <h3>Recommendation Systems</h3>
+    <table>
+      <thead>
+        <tr><th>Method</th><th>How It Works</th><th>Strengths &amp; Limitations</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Collaborative Filtering (CF)</strong></td><td>Uses <strong>other users'</strong> ratings/behavior ("users like you also liked...").</td><td>Finds cross-genre surprises; suffers from <strong>cold-start</strong> (new users/items) and sparsity.</td></tr>
+        <tr><td><strong>Content-Based</strong></td><td>Matches <strong>item attributes</strong> (genre, director, keywords) to user's past likes.</td><td>Works for new items; creates filter bubbles (narrow recommendations).</td></tr>
+        <tr><td><strong>Hybrid / Matrix Factorization</strong></td><td>Combines CF + Content-Based (e.g., Netflix).</td><td>Best accuracy; still faces the <strong>fewer-clicks dilemma</strong> (great recs reduce browsing time).</td></tr>
+      </tbody>
+    </table>
+    <a class="back-top" href="#top">Back to Top</a>
+  </section>
+
+  <!-- MODULE 5 -->
+  <section class="mod" id="m5">
+    <div class="mod-head">
+      <h2 class="mod-title">05. Platform Business &amp; Network Effects</h2>
+      <span class="tag tag-high">High Frequency</span>
+    </div>
+    <ul>
+      <li><strong>Platform Definition:</strong> An open, participative infrastructure enabling value-creating <strong>interactions</strong> and <strong>matches</strong> between external producers and consumers (vs. linear pipeline businesses).</li>
+      <li><strong>4 Stakeholders:</strong> Consumers (demand), Producers (supply — can switch roles, e.g., Uber rider/driver), Providers (infrastructure/hardware), Owners (IP, governance, rules).</li>
+      <li><strong>Information Goods (3 Properties):</strong> <strong>Free</strong> (near-zero marginal cost of reproduction), <strong>Perfect</strong> (identical digital copies, no degradation), <strong>Instant</strong> ("death of distance").</li>
+      <li><strong>Network Effect &amp; Metcalfe's Law:</strong> Value grows exponentially with users: <code>Connections = n(n - 1) / 2</code>. Example: <code>n=2 -> 1</code>; <code>n=4 -> 6</code>; <code>n=8 -> 28</code>.</li>
+      <li><strong>Uber's Virtuous Cycle:</strong> More riders -> more demand -> lower driver downtime -> lower fares -> more riders (and more drivers -> faster pickup -> more riders).</li>
+      <li><strong>4 Growth Boosters:</strong> Frictionless entry, Proportional growth / side-switching, Core interaction design, Intuitive UI/UX.</li>
+    </ul>
+    <a class="back-top" href="#top">Back to Top</a>
+  </section>
+
+  <!-- MODULE 6 -->
+  <section class="mod" id="m6">
+    <div class="mod-head">
+      <h2 class="mod-title">06. Data, Big Data (5Vs) &amp; Data Quality</h2>
+      <span class="tag tag-high">High Frequency</span>
+    </div>
+    <ul>
+      <li><strong>Data -> Information -> Knowledge:</strong> <strong>Data</strong> (raw facts, no meaning: "25, 30") -> <strong>Information</strong> (organized with context: "Avg temp is 27.5C") -> <strong>Knowledge</strong> (actionable insight for decisions).</li>
+      <li><strong>Data Structure Types:</strong> <strong>Structured</strong> (fixed schema/tables, SQL), <strong>Unstructured</strong> (raw text, images, video, audio), <strong>Semi-structured</strong> (self-describing tags/keys: <strong>JSON, XML, HTML</strong>). <em>Crucial rule:</em> Text and numeric data can be either structured or unstructured depending on <strong>context</strong>.</li>
+      <li><strong>Big Data &amp; 5Vs:</strong> Data too large/complex for traditional DBMS. <strong>Volume</strong> (scale), <strong>Velocity</strong> (speed/streaming), <strong>Variety</strong> (formats), <strong>Veracity</strong> (trustworthiness/noise), <strong>Value</strong> (business usefulness).</li>
+      <li><strong>Data Quality Pitfalls (Campus Cafe Case):</strong> Duplicate records, <code>blank/NULL != 0</code>, inconsistent formats, unlinked tables, missing primary keys. Garbage in -> garbage out.</li>
+    </ul>
+    <a class="back-top" href="#top">Back to Top</a>
+  </section>
+
+  <!-- MODULE 7 -->
+  <section class="mod" id="m7">
+    <div class="mod-head">
+      <h2 class="mod-title">07. Application Programming Interfaces (APIs)</h2>
+      <span class="tag tag-high">High Frequency</span>
+    </div>
+    <ul>
+      <li><strong>Restaurant Analogy:</strong> <strong>Application</strong> = Customer + Menu (requests data); <strong>Database/System</strong> = Kitchen (prepares data); <strong>API</strong> = Server/Waiter (delivers request &amp; returns response).</li>
+      <li><strong>4 Reasons Firms Use APIs:</strong> (1) <strong>Security</strong> (expose only approved endpoints, hide DB internals), (2) <strong>Standardization</strong> (HTTP methods: <code>GET, POST, PUT, DELETE</code>), (3) <strong>Efficiency</strong> (clean JSON/XML vs. fragile web scraping, e.g., LinkedIn vs. hiQ), (4) <strong>Monetization</strong> (usage-based billing, partner ecosystems).</li>
+      <li><strong>3 API Types:</strong> <strong>Private</strong> (internal company use), <strong>Partner</strong> (shared with authorized business partners), <strong>Public/Open</strong> (available to external developers, e.g., Google Maps API).</li>
+    </ul>
+    <a class="back-top" href="#top">Back to Top</a>
+  </section>
+
+  <!-- MODULE 8 -->
+  <section class="mod" id="m8">
+    <div class="mod-head">
+      <h2 class="mod-title">08. Relational Databases (RDB), SQL &amp; NoSQL / Graph DB</h2>
+      <span class="tag tag-high">High Frequency</span>
+    </div>
+    <table>
+      <thead>
+        <tr><th>Feature</th><th>Relational Database (RDB / SQL)</th><th>NoSQL (Non-Relational)</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Structure</strong></td><td>Tables (rows &amp; columns), <strong>predefined schema</strong> (fixed cols &amp; types).</td><td><strong>Schemaless</strong> / flexible (Document, Key-Value, Column, Graph).</td></tr>
+        <tr><td><strong>Keys &amp; Links</strong></td><td><strong>Primary Key (PK)</strong> uniquely identifies row; <strong>Foreign Key (FK)</strong> links tables.</td><td>Embedded documents or direct graph edges (no expensive JOINs).</td></tr>
+        <tr><td><strong>Pros (+)</strong></td><td>Strong <strong>data consistency</strong> (ACID), standardized SQL.</td><td><strong>Flexibility</strong>, <strong>high speed</strong>, easy data representation, <strong>easy horizontal scaling</strong>.</td></tr>
+        <tr><td><strong>Cons (-)</strong></td><td><strong>Hard to scale</strong> (must scale vertically), resource-intensive.</td><td>Not good for frequent major schema-wide changes; struggles with extremely large single property values.</td></tr>
+      </tbody>
+    </table>
+    <ul>
+      <li><strong>Graph DB (Neo4j — used by Facebook, Twitter):</strong> Models data as a directed, labeled graph using <strong>Nodes</strong> (entities with properties like name/age) and <strong>Edges</strong> (relationships: <em>directed</em> like "follows" or <em>undirected/mutual</em> like "friends").</li>
+      <li><strong>Ogden (1986) 3 Querying Steps:</strong> (1) <em>Query formulation</em> (natural language need) -> (2) <em>Query translation</em> (schema terms, syntax-independent) -> (3) <em>Query writing</em> (executable SQL).</li>
+      <li><strong>RDB Operations (CRUD):</strong> <code>INSERT</code> (create), <code>SELECT</code> (read), <code>UPDATE</code>, <code>DELETE</code>.</li>
+    </ul>
+    <pre><code>-- Core SQL Patterns (Order: SELECT -> FROM -> JOIN -> WHERE -> ORDER BY)
+SELECT DISTINCT country AS unique_country
+FROM films
+WHERE duration &gt; 180 AND title LIKE '%ing%';
+
+-- Wildcards: '10%' (starts with 10), '%a' (ends with a), '%ing%' (contains ing)
+-- Check column datatypes:
+SELECT column_name, data_type FROM information_schema.columns WHERE table_name = 'books';
+
+-- Joining Tables on PK = FK:
+SELECT e.name, d.dept_name
+FROM employees e
+JOIN departments d ON e.dept_id = d.id;</code></pre>
+    <a class="back-top" href="#top">Back to Top</a>
+  </section>
+
+  <!-- MODULE 9 -->
+  <section class="mod" id="m9">
+    <div class="mod-head">
+      <h2 class="mod-title">09. Business Analytics &amp; Python Basics</h2>
+      <span class="tag tag-high">High Frequency</span>
+    </div>
+    <ul>
+      <li><strong>3 Types of Business Analytics:</strong> <strong>Descriptive</strong> (what happened? — past patterns/dashboards), <strong>Predictive</strong> (what will happen? — forecasting/ML), <strong>Prescriptive</strong> (what should we do? — optimization/simulation).</li>
+      <li><strong>Why Python Dominates Analytics:</strong> Easy/readable syntax (vs. Assembly/C/Java), <strong>Network Effect</strong> (huge community, GitHub, pandas/matplotlib/scikit-learn), open-source, general-purpose (Guido van Rossum, v3.x).</li>
+      <li><strong>Variable Naming Rules:</strong> Must start with a letter or <code>_</code>; <strong>cannot</strong> start with a digit; no spaces or special characters (<code>@</code>, <code>-</code>, <code>$</code>); <strong>case-sensitive</strong> (<code>Age != age</code>).</li>
+      <li><strong>Operators:</strong> <code>=</code> (assignment) vs. <code>==</code> (equality); <code>%</code> (modulo remainder, e.g., <code>10 % 3 == 1</code>); <code>//</code> (floor division, <code>7 // 2 == 3</code>); <code>**</code> (exponent, <code>2 ** 3 == 8</code>).</li>
+    </ul>
+    <table>
+      <thead>
+        <tr><th>Data Type</th><th>Example</th><th>Mutability</th><th>Key Exam Notes</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><code>int</code></td><td><code>42, -7</code></td><td>Immutable</td><td>Whole numbers.</td></tr>
+        <tr><td><code>float</code></td><td><code>3.14, 2.0</code></td><td>Immutable</td><td>Division <code>/</code> always returns a <code>float</code> (<code>4 / 2 == 2.0</code>).</td></tr>
+        <tr><td><code>str</code></td><td><code>"HK", '2051'</code></td><td>Immutable</td><td><code>+</code> concatenates; <code>*</code> repeats (<code>"a" * 3 == "aaa"</code>).</td></tr>
+        <tr><td><code>bool</code></td><td><code>True, False</code></td><td>Immutable</td><td><code>True == 1</code>, <code>False == 0</code> in arithmetic (<code>True + True == 2</code>).</td></tr>
+        <tr><td><code>list</code></td><td><code>[1, "a", [2]]</code></td><td><strong>MUTABLE (ONLY ONE!)</strong></td><td>Can hold mixed types; modified in-place by methods.</td></tr>
+      </tbody>
+    </table>
+    <a class="back-top" href="#top">Back to Top</a>
+  </section>
+
+  <!-- MODULE 10 -->
+  <section class="mod" id="m10">
+    <div class="mod-head">
+      <h2 class="mod-title">10. Python Indexing, Slicing, Lists, Functions &amp; Methods</h2>
+      <span class="tag tag-high">High Frequency</span>
+    </div>
+    <ul>
+      <li><strong>0-Based Indexing &amp; Slicing:</strong> <code>x[start : end : step]</code> — <code>start</code> is <strong>inclusive</strong>, <code>end</code> is <strong>exclusive</strong>. Negative index <code>-1</code> is the last item. 2D list access: <code>matrix[row][col]</code>.</li>
+      <li><strong>Functions vs. Methods:</strong> Functions stand alone: <code>len(x)</code>, <code>max(x)</code>, <code>min(x)</code>, <code>round(3.1415, 2)</code>, <code>sorted(x, reverse=True, key=len)</code> (returns a <strong>new</strong> sorted list). Methods belong to an object: <code>x.sort()</code> (modifies list in-place, returns <code>None</code>!).</li>
+      <li><strong>String Methods Return a Temporary Copy:</strong> Because strings are immutable, <code>s.upper()</code> or <code>s.replace("a", "b")</code> does <strong>NOT</strong> change <code>s</code> unless you reassign <code>s = s.upper()</code>.</li>
+    </ul>
+    <pre><code># List Mutation Traps (Frequently Tested!)
+a = [1, 2]
+a.append([3, 4])   # a is [1, 2, [3, 4]]  (adds 1 nested element)
+b = [1, 2]
+b.extend([3, 4])   # b is [1, 2, 3, 4]    (unpacks iterable)
+b.insert(1, 99)    # b is [1, 99, 2, 3, 4]
+val = b.pop(1)     # removes &amp; returns 99; del(b[0]) deletes without returning
+
+# Slicing &amp; String Indexing
+s = "DOTE2051"
+s[0:4]             # "DOTE" (index 0,1,2,3)
+s[-4:]             # "2051"
+s[::-1]            # "1502ETOD" (reverse)</code></pre>
+    <a class="back-top" href="#top">Back to Top</a>
+  </section>
+
+  <!-- MODULE 11 -->
+  <section class="mod" id="m11">
+    <div class="mod-head">
+      <h2 class="mod-title">11. Python Logic, Control Flow &amp; Filtering</h2>
+      <span class="tag tag-high">High Frequency</span>
+    </div>
+    <ul>
+      <li><strong>Boolean Operator Precedence:</strong> <code>not</code> (highest) -> <code>and</code> -> <code>or</code> (lowest). Always evaluate <code>not</code> first, then <code>and</code>, then <code>or</code>!</li>
+      <li><strong><code>if / elif / else</code> Rules:</strong> Number of <code>if</code> keywords = number of independent decision sets. Inside one <code>if/elif/else</code> chain, Python executes <strong>only the first matching branch</strong> and skips the rest. Therefore, always place the <strong>strictest condition first</strong> (e.g., check <code>&gt;= 90</code> before <code>&gt;= 80</code>).</li>
+      <li><strong>Indentation:</strong> 4 spaces (or consistent indent) defines code blocks. Missing/mismatched indentation raises <code>IndentationError</code>.</li>
+      <li><strong>Packages:</strong> Installed via <code>pip3 install pkg</code>; imported via <code>import numpy as np</code> or <code>from math import sqrt</code>.</li>
+    </ul>
+    <pre><code># Trace Example: Precedence &amp; Control Flow
+x = 15
+print(x &gt; 10 or x &lt; 5 and not True)  # not True -> False; (x&lt;5 and False) -> False; True or False -> True
+
+score = 85
+if score &gt;= 70:
+    print("C")   # PRINTS "C" and exits chain! Bug: broadest condition came first!
+elif score &gt;= 80:
+    print("B")</code></pre>
+    <a class="back-top" href="#top">Back to Top</a>
+  </section>
+
+  <!-- MODULE 12 -->
+  <section class="mod" id="m12">
+    <div class="mod-head">
+      <h2 class="mod-title">12. AI, Machine Learning, Evaluation Metrics &amp; Business Implementation</h2>
+      <span class="tag tag-high">High Frequency — Week 9</span>
+    </div>
+    <h3>AI Levels, Approaches &amp; Turing Test</h3>
+    <ul>
+      <li><strong>ANI (Narrow / Weak AI):</strong> Domain-specific (image/speech/NLP) — <strong>where we are now</strong>.</li>
+      <li><strong>AGI (General / Strong AI):</strong> Human-level autonomy, generalization from small data — long way to go.</li>
+      <li><strong>ASI (Superintelligence):</strong> Surpasses human comprehension (e.g., Skynet).</li>
+      <li><strong>System 1 vs. System 2:</strong> System 1 (fast, intuitive, unconscious, non-linguistic) vs. System 2 (slow, logical, algorithmic). <strong>Polanyi's Paradox:</strong> "We know more than we can tell" (why rule-based System 2 fails on cat recognition, driving statistics-based AI).</li>
+      <li><strong>Turing Test (1950):</strong> Text-only channel; human evaluator converses with human vs. machine; passes if evaluator cannot reliably distinguish them.</li>
+    </ul>
+
+    <h3>ML Hierarchy &amp; Learning Paradigms (AI &gt; ML &gt; Deep Learning &gt; GenAI)</h3>
+    <table>
+      <thead>
+        <tr><th>Paradigm</th><th>Data Requirement</th><th>Core Tasks &amp; Algorithms</th><th>Business Examples</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Supervised ML</strong></td><td><strong>Features + Labels</strong> (correct answers)</td><td><strong>Classification</strong> (discrete: KNN, SVM) &amp; <strong>Regression</strong> (continuous: Linear Reg, Random Forest).</td><td>Spam filter, fraud detection, churn prediction, face recognition.</td></tr>
+        <tr><td><strong>Unsupervised ML</strong></td><td><strong>No labels</strong> (features only)</td><td><strong>Clustering</strong> (K-means) &amp; <strong>Dimensionality Reduction</strong> (PCA, MDS).</td><td>Document clustering, topic modeling, customer segmentation.</td></tr>
+        <tr><td><strong>Reinforcement Learning</strong></td><td>Dynamic environment + <strong>Agent + Reward</strong></td><td>Trial-and-error actions across states to maximize cumulative reward.</td><td>Self-driving cars, robotics, AlphaGo, option trading, dynamic pricing.</td></tr>
+        <tr><td><strong>NLP &amp; Deep Learning</strong></td><td>Unstructured text / images / audio</td><td>Word count (fails on <strong>negation &amp; synonyms</strong>) vs. <strong>Word Embeddings</strong> (king-queen = man-woman). DL = Neural Nets (needs GPUs, lacks explainability).</td><td>Sentiment analysis, translation, drug discovery.</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Predictive AI vs. Generative AI</h3>
+    <ul>
+      <li><strong>Predictive AI:</strong> Classification &amp; prediction to support <strong>decision-making</strong> (recommendations, fraud, medical diagnosis).</li>
+      <li><strong>Generative AI:</strong> Built on large foundation models (GPT-4, PaLM, SAM, ImageBind) to <strong>create new content</strong> (text, code, images, audio, video). <strong>ChatGPT</strong> = Generative <strong>Pre-trained Transformer</strong> (<em>Attention Is All You Need</em>).</li>
+    </ul>
+
+    <h3>Cross-Validation &amp; Confusion Matrix Metrics (Memorize Formulas!)</h3>
+    <ul>
+      <li><strong>Cross-Validation:</strong> Split data into training &amp; testing sets (e.g., <strong>10-fold cross-validation</strong>) to test generalization and prevent overfitting.</li>
+    </ul>
+    <table>
+      <thead>
+        <tr><th>Metric</th><th>Formula</th><th>Meaning &amp; Slide 18 Worked Example (TP=150, FP=15, FN=30, TN=80)</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Accuracy</strong></td><td><code>(TP + TN) / (TP + FP + TN + FN)</code></td><td>Overall fraction correct: <code>(150+80)/275 = 230/275 = 83.6%</code></td></tr>
+        <tr><td><strong>Precision (PPV)</strong></td><td><code>TP / (TP + FP)</code></td><td>Accuracy of positive predictions: <code>150 / (150+15) = 150/165 = 90.9%</code></td></tr>
+        <tr><td><strong>Recall (TPR / Sensitivity)</strong></td><td><code>TP / (TP + FN)</code></td><td>Fraction of actual positives caught: <code>150 / (150+30) = 150/180 = 83.3%</code></td></tr>
+        <tr><td><strong>F1-Score</strong></td><td><code>2 * (Prec * Rec) / (Prec + Rec)</code></td><td>Harmonic mean of Precision &amp; Recall. Rule of thumb: <strong>&gt; 0.90 good; &lt; 0.80 redevelop</strong>.</td></tr>
+      </tbody>
+    </table>
+
+    <h3>7 Factors for Successful AI Implementation (Why AI Fails, e.g., Air Canada Chatbot)</h3>
+    <ol>
+      <li><strong>AI Adoption Framework:</strong> Use a <strong>System lens</strong> (recognizes inter-dependencies) rather than isolated task/point solutions.</li>
+      <li><strong>Data Quality &amp; Quantity:</strong> Large volumes of clean, unbiased data + contextual fine-tuning (avoid <strong>training data bias</strong>, e.g., male-only X-rays).</li>
+      <li><strong>Domain Expert Collaboration (Intelligence Augmentation — IA):</strong> Use AI to <strong>augment</strong> human experts, not blindly replace them.</li>
+      <li><strong>Tech Leadership (CIO / CTO):</strong> Guides AI strategy and monitors emerging government regulations/frameworks.</li>
+      <li><strong>Interpretability &amp; Trust:</strong> Mitigate black-box risk using <strong>Explainable AI</strong> and <strong>Analytic Translators</strong> (bridge tech &amp; business).</li>
+      <li><strong>Organizational Culture:</strong> Innovation-driven, agile, responsive, and adaptive culture.</li>
+      <li><strong>Technical Execution:</strong> Proper algorithm selection and data preprocessing skills.</li>
+    </ol>
+    <a class="back-top" href="#top">Back to Top</a>
+  </section>
+</div>
+</body>
+</html>
